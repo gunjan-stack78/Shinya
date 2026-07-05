@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Happy Birthday Esha! 🎂</title>
+ <style>
+ * {
+ margin: 0;
+ padding: 0;
+ box-sizing: border-box;
+ }
+
+ body {
+ min-height: 100vh;
+ display: flex;
+ justify-content: center;
+ align-items: center;
+ background: linear-gradient(135deg, #fce4ec, #f3e5f5, #e8eaf6);
+ font-family: 'Segoe UI', sans-serif;
+ padding: 20px;
+ overflow-x: hidden;
+ }
+
+.container {
+ text-align: center;
+ max-width: 500px;
+ width: 100%;
+ position: relative;
+ z-index: 2;
+ }
+
+ h1 {
+ font-size: 2.5rem;
+ color: #6a1b9a;
+ margin-bottom: 8px;
+ }
+
+.subtitle {
+ font-size: 1.1rem;
+ color: #7b1fa2;
+ margin-bottom: 30px;
+ opacity: 0.8;
+ }
+
+ /* ===== Stage 1: Gift box ===== */
+ #stage-box {
+ display: block;
+ }
+
+.gift-box {
+ width: 200px;
+ height: 200px;
+ margin: 0 auto 20px;
+ cursor: pointer;
+ position: relative;
+ transition: transform 0.3s ease;
+ }
+
+.gift-box:hover {
+ transform: scale(1.05);
+ }
+
+.gift-box:active {
+ transform: scale(0.95);
+ }
+
+.gift-box svg {
+ width: 100%;
+ height: 100%;
+ display: block;
+ }
+
+.click-hint {
+ font-size: 1.4rem;
+ color: #6a1b9a;
+ font-weight: 600;
+ letter-spacing: 1px;
+ animation: pulse 1.8s ease-in-out infinite;
+ cursor: pointer;
+ }
+
+ @keyframes pulse {
+ 0%, 100% { opacity: 1; transform: scale(1); }
+ 50% { opacity: 0.6; transform: scale(1.08); }
+ }
+
+ /* ===== Stage 2: Smooth reveal ===== */
+ #stage-reveal {
+ display: none;
+ }
+
+.reveal-item {
+ opacity: 0;
+ transform: translateY(40px);
+ transition: all 0.8s ease;
+ margin-bottom: 40px;
+ }
+
+.reveal-item.visible {
+ opacity: 1;
+ transform: translateY(0);
+ }
+
+.reveal-item img {
+ max-width: 100%;
+ border-radius: 20px;
+ box-shadow: 0 8px 30px rgba(106,27,154,0.15);
+ }
+
+.reveal-item.caption {
+ margin-top: 10px;
+ font-size: 1rem;
+ color: #4a148c;
+ font-style: italic;
+ }
+
+ /* ===== Postcard special styling ===== */
+.postcard-box {
+ background: #fff8e1;
+ border-radius: 20px;
+ padding: 24px;
+ box-shadow: 0 8px 30px rgba(106,27,154,0.15);
+ text-align: left;
+ max-width: 400px;
+ margin: 0 auto;
+ }
+
+.postcard-box.from-to {
+ display: flex;
+ justify-content: space-between;
+ font-weight: 600;
+ color: #6a1b9a;
+ margin-bottom: 15px;
+ font-size: 0.95rem;
+ }
+
+.postcard-box.message {
+ font-size: 1rem;
+ line-height: 1.7;
+ color: #333;
+ }
+
+.postcard-box.message p {
+ margin-bottom: 10px;
+ }
+
+ /* ===== Photos film strip ===== */
+.film-strip {
+ display: flex;
+ flex-direction: column;
+ gap: 24px;
+ align-items: center;
+ }
+
+.film-strip.photo-card {
+ width: 100%;
+ max-width: 380px;
+ border-radius: 20px;
+ overflow: hidden;
+ box-shadow: 0 8px 30px rgba(106,27,154,0.15);
+ background: white;
+ padding: 10px;
+ }
+
+.film-strip.photo-card img {
+ width: 100%;
+ border-radius: 14px;
+ display: block;
+ }
+
+.film-strip.photo-card.photo-caption {
+ padding: 10px 5px 5px;
+ font-size: 0.9rem;
+ color: #6a1b9a;
+ font-style: italic;
+ }
+
+ /* ===== Spotify embed ===== */
+.spotify-box {
+ background: rgba(255,255,255,0.8);
+ border-radius: 20px;
+ padding: 20px;
+ box-shadow: 0 8px 30px rgba(106,27,154,0.15);
+ max-width: 400px;
+ margin: 0 auto;
+ }
+
+.spotify-box iframe {
+ border-radius: 12px;
+ }
+
+ /* ===== Falling colour drops ===== */
+ #fallingColors {
+ position: fixed;
+ top: 0;
+ left: 0;
+ width: 100%;
+ height: 100%;
+ pointer-events: none;
+ z-index: 1;
+ overflow: hidden;
+ }
+
+.drop {
+ position: absolute;
+ top: -30px;
+ border-radius: 50%;
+ opacity: 0.5;
+ animation: fall linear infinite;
+ }
+
+ @keyframes fall {
+ 0% { transform: translateY(-30px) rotate(0deg); opacity: 0.6; }
+ 100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+ }
+
+ /* ===== Continue button ===== */
+.continue-btn {
+ background: #6a1b9a;
+ color: white;
+ border: none;
+ padding: 12px 30px;
+ border-radius: 30px;
+ font-size: 1rem;
+ cursor: pointer;
+ transition: background 0.3s;
+ margin-top: 10px;
+ }
+
+.continue-btn:hover {
+ background: #8e24aa;
+ }
+
+ /* ===== Final popup ===== */
+ #final-popup {
+ display: none;
+ position: fixed;
+ top: 0; left: 0; width: 100%; height: 100%;
+ background: rgba(0,0,0,0.6);
+ backdrop-filter: blur(8px);
+ z-index: 200;
+ justify-content: center;
+ align-items: center;
+ padding: 20px;
+ }
+
+.final-card {
+ background: linear-gradient(135deg, #fce4ec, #f3e5f5);
+ border-radius: 30px;
+ padding: 40px 30px;
+ max-width: 450px;
+ width: 100%;
+ text-align: center;
+ box-shadow: 0 20px 60px rgba(106,27,154,0.3);
+ animation: popIn 0.5s ease;
+ }
+
+ @keyframes popIn {
+ 0% { transform: scale(0.5); opacity: 0; }
+ 70% { transform: scale(1.1); }
+ 100% { transform: scale(1); opacity: 1; }
+ }
+
+.final-card h1 {
+ font-size: 3rem;
+ margin-bottom: 10px;
+ }
+
+.final-card p {
+ font-size: 1.2rem;
+ color: #4a148c;
+ margin-top: 10px;
+ }
+
+.final-close {
+ margin-top: 20px;
+ background: #6a1b9a;
+ color: white;
+ border: none;
+ padding: 12px 30px;
+ border-radius: 30px;
+ font-size: 1rem;
+ cursor: pointer;
+ transition: background 0.3s;
+ }
+
+.final-close:hover {
+ background: #8e24aa;
+ }
+
+.confetti-piece {
+ position: absolute;
+ width: 10px;
+ height: 10px;
+ border-radius: 2px;
+ animation: confettiFall linear infinite;
+ }
+
+ @keyframes confettiFall {
+ 0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+ 100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+ }
+ </style>
+</head>
+<body>
+
+ <div id="fallingColors"></div>
+
+ <div class="container">
+
+ <h1>🎂 Happy Birthday Esha! 🎂</h1>
+ <p class="subtitle">From Gunjan 💜 — tap the box to start!</p>
+
+ <div id="stage-box">
+ <div class="gift-box" onclick="startReveal()">
+ <svg viewBox="0 0 200 200" xmlns="[W3](http://www.w3.org/2000/svg")>
+ <rect x="30" y="80" width="140" height="100" rx="8" fill="#ce93d8" stroke="#8e24aa" stroke-width="3"/>
+ <rect x="20" y="55" width="160" height="35" rx="10" fill="#ab47bc" stroke="#8e24aa" stroke-width="3"/>
+ <rect x="93" y="55" width="14" height="125" rx="7" fill="#f06292" stroke="#e91e63" stroke-width="2"/>
+ <rect x="20" y="88" width="160" height="14" rx="7" fill="#f06292" stroke="#e91e63" stroke-width="2"/>
+ <circle cx="78" cy="55" r="18" fill="#f48fb1" stroke="#e91e63" stroke-width="2"/>
+ <circle cx="122" cy="55" r="18" fill="#f48fb1" stroke="#e91e63" stroke-width="2"/>
+ <circle cx="100" cy="48" r="10" fill="#f06292" stroke="#e91e63" stroke-width="2"/>
+ </svg>
+ </div>
+ <div class="click-hint" onclick="startReveal()">✨ Click to open ✨</div>
+ </div>
+
+ <div id="stage-reveal">
+
+ <div id="item-bouquet" class="reveal-item">
+ <h2 style="color:#6a1b9a; margin-bottom:10px;">💐 A bouquet for you</h2>
+ <img src="photo1.jpg" alt="Bouquet">
+ <p class="caption">You deserve all the flowers in the world! 🌹🌸🌺</p>
+ </div>
+
+ <div id="item-postcard" class="reveal-item">
+ <h2 style="color:#6a1b9a; margin-bottom:10px;">✉️ A little note</h2>
+ <div class="postcard-box">
+ <div class="from-to">
+ <span>FROM: Gunjan</span>
+ <span>To: Esha</span>
+ </div>
+ <div class="message">
+ <p>Hi, I know you are a little upset about the school thing but bby girl plz forgive us. Well it's your birthday today so cutie be joyful and charming.</p>
+ <p>And you're one of my favorite, and it's not cringe okie — I'm just pouring out my love for you as a close friend.</p>
+ <p style="font-weight:600;color:#6a1b9a;margin-top:15px;">Happy Birthday Esha! You're amazing. Don't ever forget that. 🎂🎉</p>
+ <p style="margin-top:10px;">With love,<br>Gunjan 💌</p>
+ </div>
+ </div>
+ </div>
+
+ <div id="item-photos" class="reveal-item">
+ <h2 style="color:#6a1b9a; margin-bottom:10px;">📸 Our memories</h2>
+ <div class="film-strip">
+ <div class="photo-card">
+ <img src="Gallery.jpg" alt="Group photo - favorite">
+ <div class="photo-caption">💜 Favorite</div>
+ </div>
+ <div class="photo-card">
+ <img src="Us.jpg" alt="Outdoor selfie with flowers">
+ <div class="photo-caption">🌸 Sunset vibes</div>
+ </div>
+ <div class="photo-card">
+ <img src="Black.jpg" alt="Black and white walking">
+ <div class="photo-caption">🖤 MEMORIES</div>
+ </div>
+ <div class="photo-card">
+ <img src="Esha.jpg" alt="Pink aesthetic portrait">
+ <div class="photo-caption">✨ Supercalifragilisticexpialidocious ✨</div>
+ </div>
+ </div>
+ </div>
+
+ <div id="item-spotify" class="reveal-item">
+ <h2 style="color:#6a1b9a; margin-bottom:10px;">🎵 Our vibe</h2>
+ <div class="spotify-box">
+ <p style="margin-bottom:10px;font-weight:600;color:#4a148c;">Confident — Justin Bieber ft. Chance the Rapper</p>
+ <iframe style="border-radius:12px" src="[Spotify](https://open.spotify.com/embed/track/3JsydWaf2Ev4ehaLUjj3SY?utm_source=generator&theme=0") width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+ <p class="caption" style="margin-top:8px;">This one's for you! 🎶</p>
+ </div>
+ </div>
+
+ <button class="continue-btn" onclick="showFinal()">🎉 One more surprise! 🎉</button>
+ </div>
+
+ </div>
+
+ <div id="final-popup">
+ <div class="final-card">
+ <h1>🎂🥳</h1>
+ <h2 style="color:#6a1b9a;">Happy Birthday Esha!</h2>
+ <p>You're amazing. Never forget that! 💜</p>
+ <button class="final-close" onclick="closeFinal()">Close ✨</button>
+ </div>
+ </div>
+
+ <script>
+ // ===== Falling colour drops =====
+ (function createDrops() {
+ const container = document.getElementById('fallingColors');
+ const colors = '#f48fb1','#ce93d8','#81d4fa','#a5d6a7','#fff59d','#ffcc80','#f8bbd0','#b39ddb','#80cbc4';
+ for (let i = 0; i < 40; i++) {
+ const drop = document.createElement('div');
+ drop.className = 'drop';
+ const size = 10 + Math.random() * 18;
+ drop.style.width = size + 'px';
+ drop.style.height = size + 'px';
+ drop.style.left = Math.random() * 100 + '%';
+ drop.style.background = colors Math.floor(Math.random() * colors.length);
+ drop.style.animationDuration = (6 + Math.random() * 8) + 's';
+ drop.style.animationDelay = (Math.random() * 10) + 's';
+ container.appendChild(drop);
+ }
+ })();
+
+ // ===== Gift box → smooth reveal =====
+ function startReveal() {
+ document.getElementById('stage-box').style.display = 'none';
+ document.getElementById('stage-reveal').style.display = 'block';
+
+ // Animate items one by one with delays
+ setTimeout(() => {
+ document.getElementById('item-bouquet').classList.add('visible');
+ }, 300);
+
+ setTimeout(() => {
+ document.getElementById('item-postcard').classList.add('visible');
+ }, 1200);
+
+ setTimeout(() => {
+ document.getElementById('item-photos').classList.add('visible');
+ }, 2100);
+
+ setTimeout(() => {
+ document.getElementById('item-spotify').classList.add('visible');
+ }, 3000);
+ }
+
+ // ===== Final popup =====
+ function showFinal() {
+ document.getElementById('final-popup').style.display = 'flex';
+ createConfetti();
+ }
+
+ function closeFinal() {
+ document.getElementById('final-popup').style.display = 'none';
+ }
+
+ // ===== Confetti =====
+ function createConfetti() {
+ const popup = document.getElementById('final-popup');
+ const colors = '#f48fb1','#ce93d8','#81d4fa','#a5d6a7','#fff59d','#ffcc80','#f06292','#ba68c8';
+ for (let i = 0; i < 60; i++) {
+ const piece = document.createElement('div');
+ piece.className = 'confetti-piece';
+ piece.style.left = Math.random() * 100 + '%';
+ piece.style.background = colors Math.floor(Math.random() * colors.length);
+ piece.style.animationDuration = (2 + Math.random() * 3) + 's';
+ piece.style.animationDelay = (Math.random() * 2) + 's';
+ piece.style.width = (6 + Math.random() * 8) + 'px';
+ piece.style.height = (6 + Math.random() * 8) + 'px';
+ popup.appendChild(piece);
+ }
+ }
+ </script>
+
+</body>
+</html>
